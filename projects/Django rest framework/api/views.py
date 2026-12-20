@@ -105,26 +105,34 @@ def studentDetailView (request, pk):
 
 
 # Mixins and Generic APIView
-class Employees(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
+# class Employees(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
+# 	queryset = Employee.objects.all()
+# 	serializer_class = EmployeeSerializer
+
+# 	def get(self, request):
+# 		return self.list(request)
+
+# 	def post(self, request):
+# 		return self.create(request)
+
+# class EmployeeDetail(mixins.RetrieveModelMixin, mixins.UpdateModelMixin, mixins.DestroyModelMixin,generics.GenericAPIView):
+# 	queryset = Employee.objects.all()
+# 	serializer_class = EmployeeSerializer
+
+# 	def get(self, request, pk):
+# 		return self.retrieve(request, pk)
+# 	def put(self, request, pk):
+# 		return self.update(request, pk)
+# 	def delete(self, request, pk):
+# 		return self.destroy(request, pk)
+
+
+# Generics :
+class Employees(generics.ListCreateAPIView): # can use separately as well generics.ListAPIView, generics.CreateAPIView
 	queryset = Employee.objects.all()
 	serializer_class = EmployeeSerializer
 
-	def get(self, request):
-		return self.list(request)
-
-	def post(self, request):
-		return self.create(request)
-
-class EmployeeDetail(mixins.RetrieveModelMixin, mixins.UpdateModelMixin, mixins.DestroyModelMixin,generics.GenericAPIView):
+class EmployeeDetail(generics.RetrieveUpdateDestroyAPIView): # can use separately as well generics.RetrieveAPIView, generics.UpdateAPIView, generics.DestroyAPIView
 	queryset = Employee.objects.all()
 	serializer_class = EmployeeSerializer
-
-	def get(self, request, pk):
-		return self.retrieve(request, pk)
-	def put(self, request, pk):
-		return self.update(request, pk)
-	def delete(self, request, pk):
-		return self.destroy(request, pk)
-
-
-
+	lookup_field = "pk"
