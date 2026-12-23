@@ -15,7 +15,13 @@ urlpatterns = [
 	# path("employees/<int:pk>/",views.EmployeeDetail.as_view()),
 
 	# ViewSet Configuration
-	path('', include(router.urls))
+	path('', include(router.urls)),
+
+	# Nested Serializers
+	path('blogs/', views.BlogsView.as_view()),
+	path("blogs/<int:pk>/", views.BlogDetailView.as_view()),
+	path('comments/', views.CommentsView.as_view()),
+	path("comments/<int:pk>/", views.CommentDetailView.as_view())
 ]
 
 

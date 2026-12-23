@@ -9,6 +9,8 @@ from rest_framework.views import APIView
 from employees.models import Employee
 from django.http import Http404
 from rest_framework import mixins, generics, viewsets
+from blogs.models import Blog, Comment
+from blogs.serializers import BlogSerializer, CommentSerializer
 # Create your views here.
 
 @api_view(['GET','POST'])
@@ -192,3 +194,23 @@ Which one should we use?**
 | User profile CRUD | ModelViewSet             |
 
 '''
+
+
+# Nested Serializers
+class BlogsView(generics.ListCreateAPIView):
+	queryset = Blog.objects.all()
+	serializer_class = BlogSerializer
+
+class BlogDetailView(generics.RetrieveUpdateDestroyAPIView):
+	queryset = Blog.objects.all()
+	serializer_class = BlogSerializer
+	lookup_field = "pk"
+
+class CommentsView(generics.ListCreateAPIView):
+	queryset = Comment.objects.all()
+	serializer_class = CommentSerializer
+
+class CommentDetailView(generics.RetrieveUpdateDestroyAPIView):
+	queryset = Comment.objects.all()
+	serializer_class = CommentSerializer
+	lookup_field = "pk"
