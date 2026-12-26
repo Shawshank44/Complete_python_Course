@@ -12,6 +12,7 @@ from rest_framework import mixins, generics, viewsets
 from blogs.models import Blog, Comment
 from blogs.serializers import BlogSerializer, CommentSerializer
 from . pagination import CustomPagination
+from employees.filters import EmployeeFilter
 # Create your views here.
 
 @api_view(['GET','POST'])
@@ -180,7 +181,8 @@ class EmployeeViewSet(viewsets.ModelViewSet):
 	queryset = Employee.objects.all()
 	serializer_class = EmployeeSerializer
 	pagination_class = CustomPagination # Using the custom pagination which overrides the global pagination
-	filterset_fields = ['designation']
+	# filterset_fields = ['designation'] # Global filters
+	filterset_class = EmployeeFilter # Custom filters
 
 
 '''
