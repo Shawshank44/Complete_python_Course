@@ -13,6 +13,7 @@ from blogs.models import Blog, Comment
 from blogs.serializers import BlogSerializer, CommentSerializer
 from . pagination import CustomPagination
 from employees.filters import EmployeeFilter
+from rest_framework.filters import SearchFilter, OrderingFilter
 # Create your views here.
 
 @api_view(['GET','POST'])
@@ -205,6 +206,9 @@ Which one should we use?**
 class BlogsView(generics.ListCreateAPIView):
 	queryset = Blog.objects.all()
 	serializer_class = BlogSerializer
+	filter_backends = [SearchFilter, OrderingFilter] # DRF SearchFilter and OrderingFilter class
+	search_fields = ['blog_title', 'blog_body'] # Search fields
+	ordering_fields = ['id', 'blog_title'] # Ordering fields
 
 class BlogDetailView(generics.RetrieveUpdateDestroyAPIView):
 	queryset = Blog.objects.all()

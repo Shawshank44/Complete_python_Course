@@ -132,7 +132,9 @@ Together, they help fetch data in smaller, manageable chunks instead of retrievi
 REST_FRAMEWORK = {
 	"DEFAULT_PAGINATION_CLASS" : 'rest_framework.pagination.LimitOffsetPagination', # Global Pagination : This will be only applied if you are using generics(view) or viewsets/Modelviewsets
 	"PAGE_SIZE" : 2,
-	"DEFAULT_FILTER_BACKENDS" : ['django_filters.rest_framework.DjangoFilterBackend'] # Global Filtering : This Comes with the Limitation which expects exact query params for filtering.
+	"DEFAULT_FILTER_BACKENDS" : ['django_filters.rest_framework.DjangoFilterBackend'], # Global Filtering : This Comes with the Limitation which expects exact query params for filtering.
+	"SEARCH_PARAM" : 'q', # overidding the query params name for searchfilter
+	"ORDERING_PARAM" : 'order_by'
 }
 
 
