@@ -180,6 +180,7 @@ class EmployeeViewSet(viewsets.ModelViewSet):
 	queryset = Employee.objects.all()
 	serializer_class = EmployeeSerializer
 	pagination_class = CustomPagination # Using the custom pagination which overrides the global pagination
+	filterset_fields = ['designation']
 
 
 '''

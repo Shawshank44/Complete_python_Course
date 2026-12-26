@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'django_filters',
     'students',
     'api',
     'employees',
@@ -121,7 +122,6 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-# Global Pagination : This will be only applied if you are using generics(view) or viewsets/Modelviewsets
 '''
 Limit and Offset in Pagination:
 Limit and Offset are pagination parameters used to control how many records are retrieved from a database and where to start fetching them.
@@ -130,8 +130,9 @@ Together, they help fetch data in smaller, manageable chunks instead of retrievi
 
 '''
 REST_FRAMEWORK = {
-	"DEFAULT_PAGINATION_CLASS" : 'rest_framework.pagination.LimitOffsetPagination',
+	"DEFAULT_PAGINATION_CLASS" : 'rest_framework.pagination.LimitOffsetPagination', # Global Pagination : This will be only applied if you are using generics(view) or viewsets/Modelviewsets
 	"PAGE_SIZE" : 2,
+	"DEFAULT_FILTER_BACKENDS" : ['django_filters.rest_framework.DjangoFilterBackend'] # Global Filtering : This Comes with the Limitation which expects exact query params for filtering.
 }
 
 
