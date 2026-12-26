@@ -121,6 +121,19 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Global Pagination : This will be only applied if you are using generics(view) or viewsets/Modelviewsets
+'''
+Limit and Offset in Pagination:
+Limit and Offset are pagination parameters used to control how many records are retrieved from a database and where to start fetching them.
+Limit specifies the maximum number of records to return, while Offset specifies the number of records to skip before retrieving the results.
+Together, they help fetch data in smaller, manageable chunks instead of retrieving all records at once.
+
+'''
+REST_FRAMEWORK = {
+	"DEFAULT_PAGINATION_CLASS" : 'rest_framework.pagination.LimitOffsetPagination',
+	"PAGE_SIZE" : 2,
+}
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
